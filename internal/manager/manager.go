@@ -123,7 +123,7 @@ func (m *Manager) refreshNotifications() error {
 	}
 
 	//nolint:forbidigo // This is an expected print statement.
-	fmt.Print("Refreshing notifications...\n")
+	fmt.Println("Refreshing notifications...")
 
 	remoteNotifications, err := m.client.Notifications()
 	if err != nil {

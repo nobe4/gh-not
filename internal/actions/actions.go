@@ -10,7 +10,7 @@ import (
 	"github.com/nobe4/gh-not/internal/actions/json"
 	"github.com/nobe4/gh-not/internal/actions/open"
 	"github.com/nobe4/gh-not/internal/actions/pass"
-	"github.com/nobe4/gh-not/internal/actions/print"
+	printpkg "github.com/nobe4/gh-not/internal/actions/print"
 	"github.com/nobe4/gh-not/internal/actions/read"
 	"github.com/nobe4/gh-not/internal/actions/tag"
 	"github.com/nobe4/gh-not/internal/gh"
@@ -23,7 +23,7 @@ func GetMap(client *gh.Client) Map {
 	return map[string]Runner{
 		"pass":   &pass.Runner{},
 		"debug":  &debug.Runner{},
-		"print":  &print.Runner{},
+		"print":  &printpkg.Runner{},
 		"hide":   &hide.Runner{},
 		"read":   &read.Runner{Client: client},
 		"done":   &done.Runner{Client: client},
