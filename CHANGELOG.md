@@ -2,6 +2,9 @@
 
 ## Next
 
+## [v0.7.1](https://github.com/nobe4/gh-not/releases/tag/v0.7.1) - 2026-12-07
+
+* feat(repl): bind `J`/`K` to select the current notification and move down/up
 * docs(contributing): add contributing guide by @nobe4 in https://github.com/nobe4/gh-not/pull/316
 * docs(changelog): add an initial changelog version by @nobe4 in https://github.com/nobe4/gh-not/pull/315
 

@@ -19,6 +19,9 @@ var Defaults = map[string]any{
 
 	"rules": []Rule{},
 
+	"keymap.normal.select and move up":   []string{"K"},
+	"keymap.normal.select and move down": []string{"J"},
+
 	"keymap.normal.cursor up":       []string{"up", "k"},
 	"keymap.normal.cursor down":     []string{"down", "j"},
 	"keymap.normal.next page":       []string{"right", "l"},

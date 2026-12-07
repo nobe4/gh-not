@@ -9,6 +9,9 @@ import (
 )
 
 type Keymap struct {
+	SelectUp   key.Binding
+	SelectDown key.Binding
+
 	Toggle key.Binding
 	All    key.Binding
 	None   key.Binding
@@ -22,7 +25,7 @@ type Keymap struct {
 
 func (k Keymap) FullHelp() [][]key.Binding {
 	return [][]key.Binding{
-		{k.Toggle, k.All, k.None},
+		{k.Toggle, k.SelectUp, k.SelectDown, k.All, k.None},
 		{k.CommandMode, k.Open},
 		{k.CommandAccept, k.CommandCancel},
 	}
@@ -30,6 +33,8 @@ func (k Keymap) FullHelp() [][]key.Binding {
 
 func (m model) initKeymap(keymap config.Keymap) model {
 	m.keymap = Keymap{
+		SelectUp:      keymap.Binding("normal", "select and move up"),
+		SelectDown:    keymap.Binding("normal", "select and move down"),
 		Toggle:        keymap.Binding("normal", "toggle selected"),
 		All:           keymap.Binding("normal", "select all"),
 		None:          keymap.Binding("normal", "select none"),
