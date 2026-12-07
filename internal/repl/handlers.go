@@ -110,6 +110,28 @@ func (m model) handleBrowsing(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			return m, m.list.SetItem(i.index, i)
 		}
 
+	case key.Matches(msg, m.keymap.SelectUp):
+		if i, ok := m.list.SelectedItem().(item); ok {
+			i.selected = true
+			slog.Debug("select and move up", "item", i.notification.Subject.Title)
+
+			cmd := m.list.SetItem(i.index, i)
+			m.list.CursorUp()
+
+			return m, cmd
+		}
+
+	case key.Matches(msg, m.keymap.SelectDown):
+		if i, ok := m.list.SelectedItem().(item); ok {
+			i.selected = true
+			slog.Debug("select and move down", "item", i.notification.Subject.Title)
+
+			cmd := m.list.SetItem(i.index, i)
+			m.list.CursorDown()
+
+			return m, cmd
+		}
+
 	case key.Matches(msg, m.keymap.All):
 		return m.selectAll(true)
 
