@@ -12,7 +12,9 @@ linters:
     - contextcheck # I will revisit that later, with the `slog.Log` wrapper it's difficult.
     - depguard # Using go.mod is enough
     - exhaustruct # it's ok not to specify all the fields in a struct definition
+    - exhaustruct_v5
     - godox # I like leaving TODOs in the code
+    - gomodguard # replaced by gomodguard_v2
     - lll # using revive's line-length-limit
     - nonamedreturns # using revive's confusing-results and bare-return
     - testpackage # keep the tests close to the code
